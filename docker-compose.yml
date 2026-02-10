@@ -1,0 +1,20 @@
+services:
+  bitcoin-dca-bot:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: production
+    container_name: bitcoin-dca-bot
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      - STATE_FILE=/app/data/portfolio_state.json
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
